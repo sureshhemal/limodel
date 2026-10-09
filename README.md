@@ -118,7 +118,8 @@ Li-Research/
 │   ├── tank_readings.csv       ← conductivity, pH, temp, weight per tank
 │   └── samples.csv             ← lab results for every sample
 ├── docs/
-│   └── data-format.md          ← column definitions and how to create the CSVs
+│   ├── plan-for-building-the-model.md  ← the model: every step and decision (the only source)
+│   └── plan-scientific-review.md       ← an independent scientific review of the plan
 ├── output/                     ← generated reports (git-ignored)
 ├── notebooks/
 │   └── explore.ipynb           ← load the runs and see every number, cell by cell
@@ -210,7 +211,7 @@ The CSV files hold only what was set, measured at the rig, or reported by the la
 
 The files themselves are **git-ignored**: it is experimental data, regenerated from the workbook with `limodel convert`, so a clone starts with an empty `data/` folder.
 
-**[docs/data-format.md](docs/data-format.md) has the full column definitions, the rules, and step-by-step instructions for turning one spreadsheet sheet into these four files.**
+**[docs/plan-for-building-the-model.md](docs/plan-for-building-the-model.md) is the only source for the model. Its Step 1 says which CSV column, and which workbook cell, every quantity comes from.**
 
 ## The code
 

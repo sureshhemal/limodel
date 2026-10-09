@@ -147,8 +147,9 @@ flowchart TD
 The polynomial is then used in Step 8, to find the setup with the highest predicted P, and tested
 in Step 9 on runs it has never seen.
 
-See [polynomial.md](polynomial.md) for the equation itself; the per-run quantities are defined in
-[Step 1](#step-1-one-row-of-numbers-per-run).
+This plan is the only source for the model: every decision about it is recorded here and nowhere
+else. The per-run quantities are defined in [Step 1](#step-1-one-row-of-numbers-per-run), and the
+equation the model arrives at in [Step 5](#the-chosen-equation).
 
 | Step | Status |
 |---|---|

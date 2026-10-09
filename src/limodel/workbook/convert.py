@@ -1,7 +1,7 @@
 """Builds the four CSV files from the workbook, copying every value exactly as recorded.
 
 Anything that looks wrong is reported, never corrected: the files stay a faithful copy of
-what was written down. The layout is described in docs/data-format.md.
+what was written down.
 """
 
 import csv
