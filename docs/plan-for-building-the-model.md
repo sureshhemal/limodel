@@ -10,8 +10,8 @@ section is a number, a table or a figure.
 other membrane are left out. Its output is the permselectivity P, how strongly the membrane favours
 lithium over magnesium, and its job is to find, for a given feed, the most selective way to run the
 stack. This is the GO-10 manuscript's question, with magnesium in place of sodium. Lithium recovery
-is modelled the same way and reported beside the answer in Step 8, so that the cost in lithium is
-visible. The stack voltage can be modelled later.
+and lithium flux are modelled the same way and reported beside the answer in Step 8, so that the
+cost in lithium and the speed are visible. The stack voltage can be modelled later.
 
 **Status of the results.** The results below are exploratory. The same twelve runs informed the
 choices made along the way, and the ions do not yet balance between the tanks (Step 1), so P is an
@@ -52,7 +52,7 @@ are made.
 | Molar mass | the mass of one mole of a substance | lithium 6.94 g/mol, magnesium 24.305 g/mol |
 | Equivalent (eq, meq) | moles times charge: a measure of how much charge a set of ions carries | 1 mmol of Mg²⁺ is 2 meq; 1 mmol of Li⁺ is 1 meq |
 | Mass balance, mass audit | ions cannot appear or vanish: what leaves the diluate must be found somewhere, in the concentrate, the electrode rinse, the samples taken, or the stack. The audit compares them, as a check on the measurements | it does not yet close for the GO-10 runs ([The mass audit](#the-mass-audit)) |
-| Mg/Li ratio, by mass and by moles | how much magnesium there is for each lithium. By mass compares milligrams; by moles compares numbers of ions. Mass ratio × 6.94 / 24.305 = molar ratio | the runs are named by mass ratio (5 to 60); the model uses the molar ratio (1.43 to 17.1) ([Feed ratio](#feed-ratio)) |
+| Mg/Li ratio, by mass and by moles | how much magnesium there is for each lithium. By mass compares milligrams; by moles compares numbers of ions. Mass ratio × 6.94 / 24.305 = molar ratio | the runs are named by mass ratio (5 to 60), and the model uses it too; the molar ratio (1.43 to 17.1) is used where ions are counted ([Feed ratio](#feed-ratio)) |
 | Planned and measured ratio | the planned ratio is the recipe the feed was made up to; the measured ratio is what the lab found in the feed's first sample | the planned ratio is the model's input; the measured one, 22 % below to 5 % above it, is a sensitivity check |
 
 #### Electricity
@@ -73,9 +73,9 @@ are made.
 
 | Term | What it means | In this project |
 |---|---|---|
-| Flux | how much of an ion crosses each square metre of membrane per second (for example meq/s·m²): the speed of transport | the manuscript models lithium and sodium flux; this plan does not |
+| Flux | how much of an ion crosses each square metre of membrane per second (for example meq/s·m²): the speed of transport | lithium flux is reported beside P and recovery ([Lithium flux](#lithium-flux)); 0.039 to 0.944 mmol/s·m² in the GO-10 runs. The manuscript models lithium and sodium flux |
 | Transport number | the share of the charge carried by each ion. As the workbook computes it, for lithium n_Li / (n_Li + 2 n_Mg): lithium's share of the lithium-plus-magnesium charge that arrived in the concentrate, not of all the current | reported by the workbook (columns BG, BH); not used by the model |
-| Current efficiency | the share of the current that did useful work, moving the ion wanted | in the manuscript (Eq 2); not used here |
+| Current efficiency | the share of the current that did useful work, moving the ion wanted | in the manuscript (Eq 2) and the workbook (column BJ, for lithium); used here only to check the lithium flux ([Lithium flux](#lithium-flux)) |
 | Selectivity | how strongly the membrane favours one ion over another | what this plan's model is about |
 | Permselectivity, P | the Li/Mg ratio that arrived in the concentrate, divided by the Li/Mg ratio the membrane was offered. 1 means no preference; above 1, lithium is favoured. A P of 3 means lithium got through three times more easily than its share of the feed | the model's output ([Permselectivity](#permselectivity)); 1.7 to 6.2 in the GO-10 runs, measured from the concentrate's gain. It measures *net* arrival, so it is an apparent selectivity, not a property of the membrane alone |
 | Log-mean concentration | an average of the start and end concentrations | used for the "offered" part of P; it makes P exact if P stays the same throughout a run (Step 1). Weighting the intermediate samples by time instead changes P by 2.6 % at most |
@@ -184,23 +184,24 @@ Every Results section is worked on the lab's real GO-10 runs. They are the GO-10
 400 mg/L of lithium that passed the standard charge, about 48.5 mA·h per cm² of membrane. Every
 number is taken from the lab's workbook (`ED_data_from M-BF(Updated).xlsx`).
 
-| Run | Date | Current density (mA/cm²) | Mg/Li ratio, mass (planned molar) | Measured feed: Li (mg/L), molar ratio | q | Concentrate at the start | P | Lithium recovery (%) | Highest stack voltage (V) | Used as |
-|---|---|---|---|---|---|---|---|---|---|---|
-| AJ | 2026-07-22 | 3.06 | 5 (1.43) | 416, 1.31 | 0.91 | LiCl, 0.5 g/L | 2.14 | 22.87 | 6.60 | primary |
-| AH | 2026-07-16 | 6.08 | 5 (1.43) | 400, 1.45 | 0.95 | LiCl, 0.5 g/L | 6.19 | 36.59 | 10.03 | primary |
-| AI | 2026-07-18 | 6.11 | 5 (1.43) | 396, 1.39 | 0.96 | LiCl, 0.5 g/L | 4.70 | 37.66 | 10.22 | primary |
-| AE | 2026-07-09 | 12.12 | 5 (1.43) | 403, 1.17 | 0.93 | LiCl, 0.5 g/L | 5.79 | 38.27 | 15.93 | primary |
-| BD | 2026-09-24 | 12.06 | 5 (1.43) | 334, 1.35 | 1.11 | LiCl, 0.5 g/L | 3.34 | 29.06 | 15.85 | primary |
-| BE | 2026-09-24 | 12.05 | 5 (1.43) | 338, 1.50 | 1.13 | LiCl, 0.5 g/L | 2.96 | 28.09 | 16.17 | primary |
-| AF | 2026-07-11 | 12.12 | 10 (2.86) | 423, 2.68 | 0.90 | LiCl, 0.5 g/L | 3.33 | 18.15 | 15.89 | primary |
-| AG | 2026-07-12 | 12.11 | 20 (5.71) | 427, 4.65 | 0.87 | LiCl, 0.5 g/L | 1.88 | 8.18 | 13.88 | primary |
-| AT | 2026-08-29 | 12.04 | 40 (11.42) | 405, 10.08 | 0.90 | LiCl, 0.5 g/L | 1.74 | 3.69 | 12.63 | primary |
-| AW | 2026-09-03 | 12.03 | 60 (17.13) | 464, 13.42 | 0.80 | LiCl, 0.5 g/L | 1.79 | 2.53 | 12.44 | primary |
-| AN | 2026-08-13 | 24.11 | 5 (1.43) | 361, 1.30 | 1.04 | **NaCl, 5 g/L** | 4.49 | 39.50 | 18.32 | sensitivity |
-| AP | 2026-08-19 | 24.06 | 5 (1.43) | 369, 1.22 | 1.01 | **LiCl, 5 g/L** | 3.11 | 26.32 | 16.79 | sensitivity |
+| Run | Date | Current density (mA/cm²) | Mg/Li ratio, mass (planned molar) | Measured feed: Li (mg/L), mass ratio | q | Concentrate at the start | P | Lithium recovery (%) | Lithium flux (mmol/s·m²) | Highest stack voltage (V) | Used as |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| AJ | 2026-07-22 | 3.06 | 5 (1.43) | 416, 4.58 | 0.91 | LiCl, 0.5 g/L | 2.14 | 22.87 | 0.079 | 6.60 | primary |
+| AH | 2026-07-16 | 6.08 | 5 (1.43) | 400, 5.08 | 0.95 | LiCl, 0.5 g/L | 6.19 | 36.59 | 0.243 | 10.03 | primary |
+| AI | 2026-07-18 | 6.11 | 5 (1.43) | 396, 4.87 | 0.96 | LiCl, 0.5 g/L | 4.70 | 37.66 | 0.249 | 10.22 | primary |
+| AE | 2026-07-09 | 12.12 | 5 (1.43) | 403, 4.11 | 0.93 | LiCl, 0.5 g/L | 5.79 | 38.27 | 0.516 | 15.93 | primary |
+| BD | 2026-09-24 | 12.06 | 5 (1.43) | 334, 4.72 | 1.11 | LiCl, 0.5 g/L | 3.34 | 29.06 | 0.327 | 15.85 | primary |
+| BE | 2026-09-24 | 12.05 | 5 (1.43) | 338, 5.26 | 1.13 | LiCl, 0.5 g/L | 2.96 | 28.09 | 0.310 | 16.17 | primary |
+| AF | 2026-07-11 | 12.12 | 10 (2.86) | 423, 9.37 | 0.90 | LiCl, 0.5 g/L | 3.33 | 18.15 | 0.253 | 15.89 | primary |
+| AG | 2026-07-12 | 12.11 | 20 (5.71) | 427, 16.28 | 0.87 | LiCl, 0.5 g/L | 1.88 | 8.18 | 0.118 | 13.88 | primary |
+| AT | 2026-08-29 | 12.04 | 40 (11.42) | 405, 35.32 | 0.90 | LiCl, 0.5 g/L | 1.74 | 3.69 | 0.051 | 12.63 | primary |
+| AW | 2026-09-03 | 12.03 | 60 (17.13) | 464, 46.99 | 0.80 | LiCl, 0.5 g/L | 1.79 | 2.53 | 0.039 | 12.44 | primary |
+| AN | 2026-08-13 | 24.11 | 5 (1.43) | 361, 4.57 | 1.04 | **NaCl, 5 g/L** | 4.49 | 39.50 | 0.944 | 18.32 | sensitivity |
+| AP | 2026-08-19 | 24.06 | 5 (1.43) | 369, 4.28 | 1.01 | **LiCl, 5 g/L** | 3.11 | 26.32 | 0.650 | 16.79 | sensitivity |
 
 Where each number comes from in the workbook, on each run's sheet: P and recovery are the whole-run
-values in columns BI and AZ (the last sample against the first); current density is the charge
+values in columns BI and AZ (the last sample against the first); the lithium flux is the whole-run
+value in column BD, on the same row as P; current density is the charge
 summed from the multimeter column F, divided by the run time and the area; the planned ratio is cell
 E4; the measured feed is the diluate's first sample (cells AT8 and AV8); the voltage is the highest
 multimeter reading in column E.
@@ -225,7 +226,7 @@ multimeter reading in column E.
 
 For every GO-10 run, one row of numbers: the two inputs the model learns from, current density
 $`i`$ and Mg/Li feed ratio $`R`$, and the output it predicts, permselectivity $`P`$. Lithium
-recovery is worked out too, for Step 8. Charge per lithium offered $`q`$ is worked out
+recovery and lithium flux are worked out too, for Step 8. Charge per lithium offered $`q`$ is worked out
 for every run as well, to describe it, but is not a model input (see
 [Charge per lithium offered](#charge-per-lithium-offered)).
 
@@ -239,8 +240,9 @@ A model learns only from input–output pairs, one per experiment, and everythin
 calculated from the raw readings (tank weights, lab concentrations, meter readings) by stated
 equations, never copied from a derived cell, and every definition follows the lab's workbook so
 that each result can be checked against the lab's own. P is the output because the question, as in
-the GO-10 manuscript, is which setup moves lithium most selectively past magnesium. Recovery is
-worked out beside it, because a very selective setup can still move very little lithium.
+the GO-10 manuscript, is which setup moves lithium most selectively past magnesium. Recovery and
+lithium flux are worked out beside it, because a very selective setup can still move very little
+lithium (recovery), or move it slowly (flux).
 
 </details>
 
@@ -269,10 +271,10 @@ so it is part of the [mass audit](#the-mass-audit).
 
 #### The row each run produces
 
-Every run is boiled down to five numbers: the two inputs the model learns from, $`q`$, which
-describes the run, the output P, and the recovery reported in Step 8. One of them, the feed ratio,
-is read almost straight from the CSV files. The other four need the building blocks that follow,
-which is why the building blocks come first.
+Every run is boiled down to six numbers: the two inputs the model learns from, $`q`$, which
+describes the run, the output P, and the recovery and lithium flux reported in Step 8. One of them,
+the feed ratio, is read almost straight from the CSV files. The other five need the building blocks
+that follow, which is why the building blocks come first.
 
 | Number | Role | Calculated from |
 |---|---|---|
@@ -281,9 +283,10 @@ which is why the building blocks come first.
 | Charge per lithium offered, $`q`$ | describes the run (not a model input) | **[charge passed](#building-blocks)**, the number of cell pairs (`runs.csv` → `cell_pairs`), and the lithium in the diluate at the start (**[metal in a tank](#building-blocks)** → **[moles](#building-blocks)**) |
 | Permselectivity, $`P`$ | output | the lithium and magnesium that crossed into the concentrate (**[metal that crossed](#building-blocks)** → **[moles](#building-blocks)**), and the diluate's concentrations at its first and last samples |
 | Lithium recovery | reported in Step 8 | the lithium that crossed into the concentrate (**[metal that crossed](#building-blocks)**), and the lithium in the diluate at the start (**[metal in a tank](#building-blocks)**) |
+| Lithium flux, $`J_{\text{Li}}`$ | reported in Step 8 | the lithium that crossed into the concentrate (**[metal that crossed](#building-blocks)** → **[moles](#building-blocks)**), the time between the first and last samples, the membrane area per cell pair (`runs.csv` → `area_cm2`) and the number of cell pairs (`runs.csv` → `cell_pairs`) |
 
 The building blocks in **bold** link to the table that defines them, in the next section. Each of
-the five numbers then has its own section below, under *Inputs* and *Outputs*.
+the six numbers then has its own section below, under *Inputs* and *Outputs*.
 
 #### Which current
 
@@ -429,9 +432,9 @@ AE that is 12.11 mA/cm² in the first hour, and 12.12 mA/cm² over the whole run
 
 ##### Feed ratio
 
-**Mg/Li feed ratio, $`R`$ (mol/mol)**
+**Mg/Li feed ratio, $`R`$ (by mass, mg/mg)**
 
-$$\displaystyle R = \frac{c^{\text{feed}}_{\text{Mg}} / 24.305}{c^{\text{feed}}_{\text{Li}} / 6.94}$$
+$$\displaystyle R = \frac{c^{\text{feed}}_{\text{Mg}}}{c^{\text{feed}}_{\text{Li}}}, \qquad R_{\text{molar}} = R \times \frac{6.94}{24.305}$$
 
 Variables:
 
@@ -439,21 +442,25 @@ Variables:
 |---|---|---|
 | $`c^{\text{feed}}_{\text{Mg}}`$ | magnesium in the feed as set up, in mg/L | CSV: `runs.csv` → `mg_feed_mg_l`<br>Model: `Run.mg_feed_mg_l` |
 | $`c^{\text{feed}}_{\text{Li}}`$ | lithium in the feed as set up, in mg/L | CSV: `runs.csv` → `li_feed_mg_l`<br>Model: `Run.li_feed_mg_l` |
+| $`R_{\text{molar}}`$ | the same ratio counted in ions, mol/mol | calculation: the second equation above |
 | 24.305, 6.94 | molar masses of Mg and Li, in g/mol; they turn mg/L into mmol/L | constant |
 
 How much magnesium competes with each lithium. Real brines have high $`R`$, which is why it matters.
-The model uses $`\ln R`$ (Step 4).
+The model uses $`\ln R`$ (Step 4). The mass ratio is the model's input because it is how the feed is
+made up and named (5 to 60), and how the manuscript reports its feeds. The molar ratio says how
+many magnesium ions compete with each lithium ion, which is what the current sees; it is used where
+ions are counted, as in P, and given beside the mass ratio where that helps.
 
 **Planned and measured.** $`R`$ above is the planned ratio, the recipe. The feed actually made up
 can differ, so the measured ratio, from the diluate's first sample, is worked out beside it:
 
-$$\displaystyle R_{\text{measured}} = \frac{c^{\text{dil}}_{\text{Mg,start}} / 24.305}{c^{\text{dil}}_{\text{Li,start}} / 6.94}$$
+$$\displaystyle R_{\text{measured}} = \frac{c^{\text{dil}}_{\text{Mg,start}}}{c^{\text{dil}}_{\text{Li,start}}}$$
 
 Variables:
 
 | Symbol | What it is | Where it comes from |
 |---|---|---|
-| $`R_{\text{measured}}`$ | the molar Mg/Li ratio the lab found in the feed | calculation: the equation above |
+| $`R_{\text{measured}}`$ | the Mg/Li ratio by mass the lab found in the feed | calculation: the equation above |
 | $`c^{\text{dil}}_{\text{Mg,start}}`$, $`c^{\text{dil}}_{\text{Li,start}}`$ | magnesium and lithium in the diluate's first sample, in mg/L | CSV: `samples.csv` → `mg_mg_l`, `li_mg_l`, tank `dil`, first minute<br>Model: `Sample.mg_mg_l`, `Sample.li_mg_l`<br>Workbook: AV8, AT8 |
 
 The planned ratio is the model's input, and the measured one is a sensitivity check (Step 5). The
@@ -462,14 +469,14 @@ the measured ratio as its input would share the same lab errors between its inpu
 In the GO-10 runs the measured ratio is 22 % below to 5 % above the planned one; in 10 of the 12
 runs it is lower.
 
-Workbook: cell E4, `=(E2*6.94)/(E1*24.305)`, from the planned feed in E1 (Li) and E2 (Mg); 1.43
-for run AE. The workbook names runs by the mass ratio in E3 (5 for run AE), but calculates with
-the molar one.
+Workbook: cell E3 holds the mass ratio (5 for run AE); cell E4, `=(E2*6.94)/(E1*24.305)`, the
+molar one (1.43 for run AE), from the planned feed in E1 (Li) and E2 (Mg).
 
-**Differs from the manuscript:** the manuscript's model uses the *mass* ratio (Na/Li 5–75). For
-the model the two are interchangeable: the molar ratio is the mass ratio × 6.94 / 24.305, so
-$`\ln R`$ only shifts by a constant, and coding to −1…+1 (Step 4) removes the shift. The fit is
-identical either way; only the axis labels change.
+**Same as the manuscript:** the manuscript's model also uses the *mass* ratio (Na/Li 5–75). Mass or
+molar makes no difference to the model: the molar ratio is the mass ratio × 6.94 / 24.305, so
+$`\ln R`$ only shifts by a constant, and coding to −1…+1 (Step 4) removes the shift. The coded
+input, the fit and every prediction are identical either way; only the constant in front of the
+power law in real units changes (Step 5).
 
 ##### Charge per lithium offered
 
@@ -636,23 +643,87 @@ $`(C_{\text{out}} - C_{\text{in}})/C_{\text{in}} \times 100`$ on the concentrate
 concentration: how much the concentrate was enriched, not what share of the feed's lithium was
 collected.
 
+##### Lithium flux
+
+**Lithium flux, $`J_{\text{Li}}`$ (mmol/s·m²) — reported in Step 8**
+
+$$\displaystyle J_{\text{Li}} = \frac{n_{\text{Li}}}{N\,A\,\Delta\tau}$$
+
+Variables:
+
+| Symbol | What it is | Where it comes from |
+|---|---|---|
+| $`n_{\text{Li}}`$ | moles of lithium the concentrate gained, in mmol | calculation: [Metal that crossed](#building-blocks) for the `conc` tank, turned into moles as in [Moles](#building-blocks) |
+| $`N`$ | number of cell pairs | CSV: `runs.csv` → `cell_pairs`<br>Model: `Run.cell_pairs` |
+| $`A`$ | membrane area per cell pair, in m² (6 cm² = 6 × 10⁻⁴ m²) | CSV: `runs.csv` → `area_cm2`, × 10⁻⁴<br>Model: `Run.area_cm2` |
+| $`\Delta\tau`$ | time between the first and last sampled minutes, the span $`n_{\text{Li}}`$ is measured over, in s | CSV: `tank_readings.csv` → `minute` × 60, for the `conc` tank<br>Model: `TankReading.minute`, over `Run.tank_readings` |
+
+How fast lithium was harvested: the lithium that reached the concentrate, per square metre of
+membrane, per second. Lithium crosses the $`N`$ cation-exchange membranes side by side, one per
+cell pair, each from its diluate compartment into its concentrate compartment, so the area it
+crossed is $`N A`$, not $`A`$. Lithium carries one charge, so 1 mmol/s·m² is also 1 meq/s·m².
+
+P says how *selectively* lithium was moved, recovery how *much* of it, and the flux how *fast*. A
+setup can be very selective and still slow, which matters for sizing a stack: the membrane area
+needed for a given lithium output is inversely proportional to the flux.
+
+**A check through the current efficiency.** Dividing the flux by what the current could have moved
+gives lithium's share of the current:
+
+$$\displaystyle J_{\text{Li}} = \eta_{\text{Li}}\,\frac{i}{F}, \qquad \eta_{\text{Li}} = \frac{F\,n_{\text{Li}}}{N\,Q}$$
+
+| Symbol | What it is | Where it comes from |
+|---|---|---|
+| $`\eta_{\text{Li}}`$ | the current efficiency for lithium: the share of the charge passed through each membrane that lithium carried into the concentrate | calculation: the second equation above |
+| $`i`$ | current density, in A/m² (1 mA/cm² = 10 A/m²) | [Current density](#current-density) |
+| $`Q`$ | total charge passed over the run, in C | calculation: [Charge passed](#building-blocks) |
+| $`F`$ | Faraday constant, 96 485 C/mol | constant |
+
+So the flux rises with the current density unless lithium's share of the current falls faster.
+That is why current density, which the chosen model of P leaves out (Step 5), can still matter for
+the flux.
+
+**The flux ratio is not a second selectivity.** For magnesium, $`J_{\text{Mg}}`$ is defined the
+same way, so $`J_{\text{Li}} / J_{\text{Mg}} = n_{\text{Li}} / n_{\text{Mg}}`$, and with the
+[Permselectivity](#permselectivity) equation:
+
+$$\displaystyle \frac{J_{\text{Li}}}{J_{\text{Mg}}} = P \times \frac{\bar c_{\text{Li}}}{\bar c_{\text{Mg}}}$$
+
+The manuscript's selectivity, $`J_{\text{Li}} / J_{\text{Na}}`$, is this flux ratio. Across feeds
+it rewards a lithium-rich feed rather than the membrane; for a given feed, it ranks the settings
+nearly as P does, since the ratio offered then changes only through how far each run depletes the
+diluate. So P stays the measure of selectivity, and the flux is reported for its speed.
+
+Workbook: column BD, `=BE28/($I$2*10^-4*$M$1*(B53-B9)*60)` for run AE: lithium gained (BE, in mol)
+over the area per cell pair (I2, cm²), the cell pairs (M1) and the run time in seconds, from the
+power log's first to last minute (column B). The power log and the samples span the same minutes in
+every GO-10 run. The workbook reports it in mol/s·m²; ×1000 gives mmol/s·m². Column BJ is the
+current efficiency for lithium, `=96485*BE28*100/($M$1*I54)`.
+
+**Differs from the manuscript:** the manuscript's "Li flux" (Eq 3) is the equivalents of lithium
+recovered times a flow rate, divided by the effective membrane area, with values of 2 to
+24 meq/s·m² for GO-10 against 0.04 to 0.94 mmol/s·m² here. Whether its 8 cm² area is one membrane or
+all the cell pairs together is not stated, nor how the flow rate enters; until that is settled with
+the lab, the two sets of fluxes cannot be compared directly.
+
 </details>
 
 <details open>
 <summary><strong>Results</strong></summary>
 
 To show: the full results table, one row per run; one run worked by hand beside the program's
-answer; each run's P and recovery set beside the workbook's own values; and each run's mass audit,
-for lithium and for magnesium.
+answer; each run's P, recovery and lithium flux set beside the workbook's own values; and each
+run's mass audit, for lithium and for magnesium.
 
 Defining these quantities has already shown what the progress report must change:
 
 1. **P's definition:** the report's Eq (1) divides $`t_{\text{Li}}/t_{\text{Mg}}`$ by the feed
    ratio, which makes no preference 0.5, while its text says 1. The workbook's definition (mole
    ratio crossed over log-mean ratio offered) is the one to use, and with it no preference is 1.
-2. **Feed ratio units:** the report's dataset table says "by mass". Ions compete for the current
-   per ion, not per gram, so the ratio is molar. The two differ by 24.305 / 6.94 ≈ 3.5, so a mass
-   ratio of 60 is a molar ratio of about 17.
+2. **Feed ratio units:** the report's dataset table says "by mass", as does the manuscript, and
+   this plan uses the mass ratio too. Where ions are counted, as in P, the molar ratio is used: ions
+   compete for the current per ion, not per gram. The two differ by 24.305 / 6.94 ≈ 3.5, so a mass
+   ratio of 60 is a molar ratio of about 17; the report should name which one each table uses.
 
 #### Run AE's P, worked by hand
 
@@ -682,8 +753,25 @@ Real numbers, from the lab's workbook (run AE's sheet), whole run:
 | Lithium in the diluate at the start, $`m^{\text{dil}}_{\text{Li,start}}`$ | 403.1 mg/L (AT8) × 2.0063 L (AR8) | **808.74 mg** |
 | Recovery | 100 × 309.54 / 808.74 | **38.27 %** |
 
-The workbook's own value, AZ28, is 38.27 %: the hand calculation and the workbook agree. Every
-other run's P and recovery are in the table of runs at the top of this plan.
+The workbook's own value, AZ28, is 38.27 %: the hand calculation and the workbook agree.
+
+#### Run AE's lithium flux, worked by hand
+
+Real numbers, from the lab's workbook (run AE's sheet), whole run:
+
+| Quantity | Working | Value |
+|---|---|---|
+| Lithium the concentrate gained, $`n_{\text{Li}}`$ | workbook BE28 | 44.60 mmol |
+| Membrane area crossed, $`N A`$ | 10 cell pairs × 6 × 10⁻⁴ m² | 6.0 × 10⁻³ m² |
+| Run time, $`\Delta\tau`$ | 240 min × 60 | 14 400 s |
+| Lithium flux, $`J_{\text{Li}}`$ | 44.60 / (6.0 × 10⁻³ × 14 400) | **0.516 mmol/s·m²** |
+| Check: current efficiency, $`\eta_{\text{Li}}`$ | workbook BJ28 | 41.11 % |
+| Check: $`\eta_{\text{Li}}\, i / F`$ | 0.4111 × 121.2 A/m² / 96 485 C/mol | 0.516 mmol/s·m² |
+
+The workbook's own value, BD28, is 5.162 × 10⁻⁴ mol/s·m², that is 0.516 mmol/s·m²: the hand
+calculation, the check and the workbook agree. Worked out again from the data files, all twelve
+runs give the workbook's values. Every other run's P, recovery and lithium flux are in the table
+of runs at the top of this plan.
 
 #### The mass audit of the GO-10 runs
 
@@ -1046,13 +1134,13 @@ groups of repeat runs it came from, and what was actually in each repeat's feed.
 
 #### What was actually in each repeat
 
-| Run | Date | Diluate at the start (L) | Lithium in the feed (mg/L) | Measured molar ratio | q | Temperature (°C) | Samples taken at (h) | P |
+| Run | Date | Diluate at the start (L) | Lithium in the feed (mg/L) | Measured mass ratio | q | Temperature (°C) | Samples taken at (h) | P |
 |---|---|---|---|---|---|---|---|---|
-| AH | 2026-07-16 | 1.99 | 400 | 1.45 | 0.95 | 20.5 to 21.4 | 0, 1, 2, 3, 4, 6, 8 | 6.19 |
-| AI | 2026-07-18 | 2.00 | 396 | 1.39 | 0.96 | 20.6 to 21.8 | 0, 1, 2, 3, 4, 6, 8 | 4.70 |
-| AE | 2026-07-09 | 2.01 | 403 | 1.17 | 0.93 | 21.3 to 21.4 | 0, 1, 2, 3, 4 | 5.79 |
-| BD | 2026-09-24 | 2.02 | 334 | 1.35 | 1.11 | 20.2 to 21.1 | 0, 2, 4 | 3.34 |
-| BE | 2026-09-24 | 1.96 | 338 | 1.50 | 1.13 | 20.5 to 20.7 | 0, 2, 4 | 2.96 |
+| AH | 2026-07-16 | 1.99 | 400 | 5.08 | 0.95 | 20.5 to 21.4 | 0, 1, 2, 3, 4, 6, 8 | 6.19 |
+| AI | 2026-07-18 | 2.00 | 396 | 4.87 | 0.96 | 20.6 to 21.8 | 0, 1, 2, 3, 4, 6, 8 | 4.70 |
+| AE | 2026-07-09 | 2.01 | 403 | 4.11 | 0.93 | 21.3 to 21.4 | 0, 1, 2, 3, 4 | 5.79 |
+| BD | 2026-09-24 | 2.02 | 334 | 4.72 | 1.11 | 20.2 to 21.1 | 0, 2, 4 | 3.34 |
+| BE | 2026-09-24 | 1.96 | 338 | 5.26 | 1.13 | 20.5 to 20.7 | 0, 2, 4 | 2.96 |
 
 Reading it:
 
@@ -1116,7 +1204,7 @@ output at the centre of the design.
 | Symbol | What it is | Where it comes from |
 |---|---|---|
 | $`i`$ | current density, in mA/cm² | calculation: [Current density](#current-density) |
-| $`R`$ | Mg/Li feed ratio, molar | calculation: [Feed ratio](#feed-ratio) |
+| $`R`$ | Mg/Li feed ratio, by mass | calculation: [Feed ratio](#feed-ratio) |
 | the runs being fitted | the GO-10 runs that are included, started with the standard concentrate, and whose P could be worked out | CSV: `runs.csv` → `cem`, `include`, `conc_start_salt`, `conc_start_g_l`<br>Model: `Run.cem`, `Run.include`, `Run.conc_start_salt`, `Run.conc_start_g_l`<br>P: [Permselectivity](#permselectivity) |
 
 Step 4 reads nothing new from the files: it reshapes Step 1's two inputs.
@@ -1222,7 +1310,7 @@ Over the ten standard-concentrate runs:
 | Input | $`v_{\min}`$ | $`v_{\max}`$ | $`v_{\text{mid}}`$ | $`v_{\text{half}}`$ | Coded levels |
 |---|---|---|---|---|---|
 | $`\ln i`$ | 1.117 (AJ, 3.06 mA/cm²) | 2.495 (AE, 12.12 mA/cm²) | 1.806 | 0.689 | 3 → −1, 6 → 0, 12 → +1 |
-| $`\ln R`$ | 0.356 (ratio 5) | 2.841 (AW, ratio 60) | 1.599 | 1.242 | 5 → −1, 10 → −0.44, 20 → +0.12, 40 → +0.67, 60 → +1 |
+| $`\ln R`$ | 1.609 (ratio 5) | 4.094 (AW, ratio 60) | 2.852 | 1.242 | 5 → −1, 10 → −0.44, 20 → +0.12, 40 → +0.67, 60 → +1 |
 
 ![Current density and its square, before and after coding, for the standard-concentrate runs](figures/plan/step4-coding.png)
 
@@ -1563,9 +1651,9 @@ Reading them:
 
 | Analysis | Chosen | Ratio law (C1) | Ratio p-value | LOO RMSE of C1 |
 |---|---|---|---|---|
-| **Primary:** ten standard runs, planned ratio, $`\ln P`$ | C1 | $`P = 4.43\, R^{-0.37}`$ | 0.014 | 1.40 |
-| All twelve runs, AN and AP included | C1 | $`P = 4.38\, R^{-0.36}`$ | 0.006 | 1.27 |
-| Measured ratio instead of planned | C1 | $`P = 4.38\, R^{-0.39}`$ | 0.014 | 1.39 |
+| **Primary:** ten standard runs, planned ratio, $`\ln P`$ | C1 | $`P = 7.0\, R^{-0.37}`$ | 0.014 | 1.40 |
+| All twelve runs, AN and AP included | C1 | $`P = 6.9\, R^{-0.36}`$ | 0.006 | 1.27 |
+| Measured ratio instead of planned | C1 | $`P = 7.1\, R^{-0.39}`$ | 0.014 | 1.39 |
 | P on its plain scale | C0: C1 is only 1.4 AICc better | | 0.038 | 1.41 |
 | P from the diluate's loss instead of the concentrate's gain | C0 | $`R^{-0.26}`$ | 0.12 | |
 | P corrected for the samples taken, at an assumed 10 mL | C1 | $`R^{-0.33}`$ | 0.023 | |
@@ -1581,24 +1669,24 @@ depends on measuring P from the concentrate, which the unresolved mass audit (St
 
 #### The chosen equation
 
-$$\displaystyle \ln \hat P = 0.903 - 0.455\, x_2, \qquad x_2 = \frac{\ln R - 1.599}{1.242}$$
+$$\displaystyle \ln \hat P = 0.903 - 0.455\, x_2, \qquad x_2 = \frac{\ln R - 2.852}{1.242}$$
 
 Standard errors 0.128 and 0.146; the ratio's p-value 0.014. In real units, a power law:
 
-$$\displaystyle \hat P = 4.43 \times R^{-0.37}$$
+$$\displaystyle \hat P = 7.0 \times R^{-0.37}$$
 
 Variables:
 
 | Symbol | What it is | Where it comes from |
 |---|---|---|
 | $`\hat P`$ | the predicted whole-run permselectivity: the median of what runs at that ratio would give | calculation: the equations above |
-| $`x_2`$ | the coded ratio | [Coding](#coding), Step 4; 1.599 and 1.242 are the standard runs' $`v_{\text{mid}}`$ and $`v_{\text{half}}`$ |
-| $`R`$ | the planned molar Mg/Li feed ratio | [Feed ratio](#feed-ratio), Step 1 |
-| 4.43 | the predicted P at a molar ratio of 1, $`e^{0.903 + 0.455 \times 1.599 / 1.242}`$ | calculation |
+| $`x_2`$ | the coded ratio | [Coding](#coding), Step 4; 2.852 and 1.242 are the standard runs' $`v_{\text{mid}}`$ and $`v_{\text{half}}`$ |
+| $`R`$ | the planned Mg/Li feed ratio, by mass | [Feed ratio](#feed-ratio), Step 1 |
+| 7.0 | the predicted P at a mass ratio of 1, $`e^{0.903 + 0.455 \times 2.852 / 1.242}`$ | calculation |
 | −0.37 | how steeply P falls with the ratio, $`-0.455 / 1.242`$ | calculation |
 
-By mass ratio it reads about $`7.0 \times R_{\text{mass}}^{-0.37}`$: P = 3.89 at ratio 5, 2.34 at
-20, 1.57 at 60.
+P = 3.89 at ratio 5, 2.34 at 20, 1.57 at 60. By molar ratio, counting ions, the same law reads
+$`4.43 \times R_{\text{molar}}^{-0.37}`$, because the molar ratio is the mass ratio × 6.94 / 24.305.
 
 **Median, not mean.** Turning a predicted $`\ln P`$ back with $`e^{\cdot}`$ gives the *median* P at
 that setting. The *mean* is a little higher, by a factor of about 1.05 here, estimated from the
@@ -2092,7 +2180,8 @@ Reading it:
 
 For a feed of a given Mg/Li ratio (and, as tested, about 400 mg/L of lithium), the current density,
 and the run length that goes with it, with the highest predicted P, inside the tested range and
-with the measured stack voltage at or below 20 V; together with the lithium recovery that setup is predicted to give. Every prediction comes
+with the measured stack voltage at or below 20 V; together with the lithium recovery and lithium
+flux that setup is predicted to give. Every prediction comes
 with its confidence and prediction intervals.
 
 </details>
@@ -2105,8 +2194,9 @@ to move lithium most selectively past the competing ion. The lab cannot choose i
 choose the current density and the run length. So the answer is given *for a feed*. Saying that a
 feed with less magnesium separates more easily is a finding about feeds, not a way of running the
 stack. If diluting or treating the brine first is an option, its cost and its lithium losses belong
-in that comparison; the model does not cover it. The recovery is reported beside the answer, because a very selective setup can still move
-very little lithium, and the lab needs to see both.
+in that comparison; the model does not cover it. The recovery and the lithium flux are reported
+beside the answer, because a very selective setup can still move very little lithium, or move it
+slowly, and the lab needs to see all three.
 
 </details>
 
@@ -2121,6 +2211,7 @@ very little lithium, and the lab needs to see both.
 | $`n`$, $`p`$, $`s`$, $`X`$, $`\left(X^\top X\right)^{-1}`$ | the chosen model's runs, coefficients, typical miss, design matrix and the matrix from the fit | calculation: [Fitting by least squares](#fitting-by-least-squares), [How well it fits](#how-well-it-fits), Step 5 |
 | $`v_{\text{mid}}`$, $`v_{\text{half}}`$, $`v_{\min}`$, $`v_{\max}`$ | the coding of each input, and the lowest and highest tested values | calculation: [Coding](#coding), Step 4 |
 | $`\widehat{\text{recovery}}`$ | the recovery model: Steps 3 to 7 applied in the same way to [lithium recovery](#lithium-recovery), on the logit scale, which keeps a fraction between 0 and 1 (see [The recovery that goes with it](#the-recovery-that-goes-with-it)) | calculation: the same steps |
+| $`\hat J_{\text{Li}}`$ | the lithium flux model: Steps 3 to 7 applied in the same way to [lithium flux](#lithium-flux), on the log scale (see [The lithium flux that goes with it](#the-lithium-flux-that-goes-with-it)) | calculation: the same steps |
 | $`Q`$, $`A`$ | the charge each run passed, and the membrane area per cell pair | calculation: [building blocks](#building-blocks), Step 1<br>CSV: `runs.csv` → `area_cm2`<br>Model: `Run.area_cm2` |
 | each run's highest stack voltage | the highest voltage across the stack during the run, in V | CSV: `stack_readings.csv` → `meter_voltage_v`, the run's highest<br>Model: `StackReading.meter_voltage_v`, over `Run.stack_readings` |
 | each run's starting concentrate | the salt and strength the concentrate began with | CSV: `runs.csv` → `conc_start_salt`, `conc_start_g_l`<br>Model: `Run.conc_start_salt`, `Run.conc_start_g_l` |
@@ -2139,7 +2230,7 @@ Variables:
 |---|---|---|
 | $`\max_{i}`$ | the current density that makes what follows as large as it can be | notation |
 | $`\hat P(i, R_{\text{feed}})`$ | the chosen equation at that current density and feed: coded as in Step 4, the prediction turned back into P | calculation |
-| $`R_{\text{feed}}`$ | the feed's planned (recipe) molar Mg/Li ratio, as in the fitted runs: one of the tested ratios, or between them. For a brine known only by analysis, the measured-ratio model of Step 5 is the one to use, $`P = 4.38\, R^{-0.39}`$; measured ratios in these runs averaged about 9 % below planned | the feed |
+| $`R_{\text{feed}}`$ | the feed's planned (recipe) Mg/Li ratio by mass, as in the fitted runs: one of the tested ratios, or between them. For a brine known only by analysis, the measured-ratio model of Step 5 is the one to use, $`P = 7.1\, R^{-0.39}`$; measured ratios in these runs averaged about 9 % below planned | the feed |
 | $`U_{\max}(i, R_{\text{feed}})`$ | the highest stack voltage at that setting, as measured (below) | [The 20 V limit](#the-20-v-limit) |
 | $`i_{\min}`$, $`i_{\max}`$ | the lowest and highest current densities tested with the standard concentrate: a polynomial is not to be trusted beyond the runs it was fitted to | Step 4: $`v_{\min}`$, $`v_{\max}`$ |
 
@@ -2241,6 +2332,24 @@ $`\eta_{\text{net}}`$, which is why recovery has its own model; like P's, it hol
 charge per lithium, with $`q`$ about 0.8 to 1.1: a feed planned at 400 mg/L of lithium, about 2 L of
 diluate and the standard charge per area.
 
+#### The lithium flux that goes with it
+
+The flux is always positive and, like P, changes by factors (0.039 to 0.516 mmol/s·m² across the
+ten standard runs, a thirteenfold range), so its model is fitted on the log scale, $`\ln J_{\text{Li}}`$,
+with the same candidates C0 to C4, the same coding and the same rule for choosing between them. As
+for P, the prediction turned back with $`e^{\cdot}`$ is the median flux at that setting.
+
+Unlike P, the flux is expected to depend on current density: by the
+[check through the current efficiency](#lithium-flux), $`J_{\text{Li}} = \eta_{\text{Li}}\, i / F`$,
+so doubling the current doubles the flux unless lithium's share of the current halves. Within the
+ratio-5 runs it rises from 0.079 at 3 mA/cm² to 0.24 at 6 and 0.31 to 0.52 at 12. So the
+current-density terms, C2 or C3, may earn their place for the flux where they did not for P, and
+the most selective setup and the fastest one need not be the same. Reporting the flux beside P
+shows that trade-off rather than hiding it.
+
+Not fitted yet: the flux model's results are to be added under Results, once the program works
+the flux out from the data files.
+
 #### Run length
 
 The tested runs all passed about the same charge per membrane area, so each current density was
@@ -2292,8 +2401,9 @@ Variables:
 <details open>
 <summary><strong>Results</strong></summary>
 
-To show: for each feed, the most selective current density, its run length, its predicted P and
-recovery with both intervals, and the voltage measured at each tested current density.
+To show: for each feed, the most selective current density, its run length, its predicted P,
+recovery and lithium flux with both intervals, and the voltage measured at each tested current
+density. The lithium flux model is not fitted yet ([The lithium flux that goes with it](#the-lithium-flux-that-goes-with-it)).
 
 #### The GO-10 runs
 
